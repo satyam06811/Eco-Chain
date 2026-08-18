@@ -1,4 +1,4 @@
-# E-WasteTrack ♻️
+# Eco-Chain ♻️
 
 ## Digital E-Waste Chain-of-Custody & Accountability System
 
