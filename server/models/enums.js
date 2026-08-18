@@ -1,0 +1,180 @@
+/**
+ * E-Waste Chain-of-Custody System Enums
+ */
+
+export const ASSET_STATUS = {
+  // ── Phase 1: Active inventory ──────────────────────────────────────
+  ACTIVE: 'ACTIVE',
+
+  // ── Phase 2: Maintenance workflow ──────────────────────────────────
+  MAINTENANCE_PENDING: 'MAINTENANCE_PENDING',     // Problem reported, awaiting maintenance staff
+  UNDER_INSPECTION: 'UNDER_INSPECTION',           // Maintenance staff actively inspecting
+  REPAIR_IN_PROGRESS: 'REPAIR_IN_PROGRESS',       // Maintenance decided REPAIR, work ongoing
+  REPAIRED: 'REPAIRED',                           // Repair completed — will return to ACTIVE
+  RECYCLE_RECOMMENDED: 'RECYCLE_RECOMMENDED',     // Maintenance recommended recycling
+  RETIREMENT_PENDING: 'RETIREMENT_PENDING',       // Organization reviewing recycle recommendation
+  RETIRED: 'RETIRED',                             // Organization approved — asset retired
+
+  // ── Phase 4: Physical chain-of-custody ─────────────────────────────
+  // NOTE: IN_TRANSIT is NOT an Asset status — it lives only on CollectorAssignment.status
+  COLLECTED: 'COLLECTED',    // Collector physically took custody from org
+  HANDED_OVER: 'HANDED_OVER', // Collector delivered asset to recycler facility
+
+  // ── Phase 5+: Recycler processing ──────────────────────────────────
+  RECEIVED: 'RECEIVED',
+  RECYCLING_IN_PROGRESS: 'RECYCLING_IN_PROGRESS',
+  RECYCLED: 'RECYCLED',
+  CERTIFIED: 'CERTIFIED',
+};
+
+export const ASSET_CONDITION = {
+  WORKING: 'WORKING',
+  DEFECTIVE: 'DEFECTIVE',
+  DAMAGED: 'DAMAGED',
+  OBSOLETE: 'OBSOLETE',
+  CANNIBALIZED: 'CANNIBALIZED',
+};
+
+export const ASSET_TYPE = {
+  COMPUTER: 'COMPUTER',
+  DESKTOP: 'DESKTOP',
+  LAPTOP: 'LAPTOP',
+  PRINTER: 'PRINTER',
+  PROJECTOR: 'PROJECTOR',
+  UPS: 'UPS',
+  BATTERY: 'BATTERY',
+  MONITOR: 'MONITOR',
+  SERVER: 'SERVER',
+  NETWORKING: 'NETWORKING',
+  SMARTPHONE: 'SMARTPHONE',
+  PCB: 'PCB',
+  OTHER: 'OTHER',
+};
+
+export const USER_ROLE = {
+  CONTROLLER: 'CONTROLLER',
+  ORGANIZATION_ADMIN: 'ORGANIZATION_ADMIN',
+  MAINTENANCE_STAFF: 'MAINTENANCE_STAFF',
+  RECYCLER_ADMIN: 'RECYCLER_ADMIN',
+  RECYCLER_STAFF: 'RECYCLER_STAFF',
+};
+
+export const USER_STATUS = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  SUSPENDED: 'SUSPENDED',
+};
+
+export const RECYCLER_VERIFICATION_STATUS = {
+  PENDING: 'PENDING',
+  VERIFIED: 'VERIFIED',
+  SUSPENDED: 'SUSPENDED',
+  EXPIRED: 'EXPIRED',
+  REJECTED: 'REJECTED',
+};
+
+export const COLLECTION_STATUS = {
+  SCHEDULED: 'SCHEDULED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COLLECTED: 'COLLECTED',
+  CANCELLED: 'CANCELLED',
+};
+
+export const HANDOVER_STATUS = {
+  INITIATED: 'INITIATED',
+  IN_TRANSIT: 'IN_TRANSIT',
+  HANDED_OVER: 'HANDED_OVER',
+  RECEIVED: 'RECEIVED',
+  REJECTED: 'REJECTED',
+  DISCREPANCY: 'DISCREPANCY',
+};
+
+/**
+ * Phase 4: CollectorAssignment status lifecycle
+ *
+ * COLLECTOR_ASSIGNED  — Recycler Admin assigned a collector to a ACCEPTED recycling request
+ * PICKUP_SCHEDULED    — Recycler Admin set a scheduled pickup datetime
+ * PICKUP_STARTED      — Collector is en-route / has started the job (LOCKED — no reassignment after this)
+ * COLLECTED           — Collector confirmed physical custody from organization → Asset = COLLECTED
+ * IN_TRANSIT          — Collector confirmed asset is in transport to recycler facility
+ * DELIVERED           — Collector confirmed delivery at recycler facility → Asset = HANDED_OVER
+ *
+ * Reassignment allowed: COLLECTOR_ASSIGNED and PICKUP_SCHEDULED only.
+ * IN_TRANSIT is NOT in ASSET_STATUS — it is a logistics detail on CollectorAssignment only.
+ */
+export const ASSIGNMENT_STATUS = {
+  COLLECTOR_ASSIGNED: 'COLLECTOR_ASSIGNED',
+  PICKUP_SCHEDULED: 'PICKUP_SCHEDULED',
+  PICKUP_STARTED: 'PICKUP_STARTED',
+  COLLECTED: 'COLLECTED',
+  IN_TRANSIT: 'IN_TRANSIT',
+  DELIVERED: 'DELIVERED',
+};
+
+export const AUDIT_ACTION = {
+  // ── Phase 1: Asset lifecycle ────────────────────────────────────────
+  ASSET_CREATED: 'ASSET_CREATED',
+  ASSET_UPDATED: 'ASSET_UPDATED',
+  ASSET_RETIRED: 'ASSET_RETIRED',
+  STATUS_CHANGE: 'STATUS_CHANGE',
+
+  // ── Phase 2: Maintenance workflow ──────────────────────────────────
+  PROBLEM_REPORTED: 'PROBLEM_REPORTED',
+  MAINTENANCE_REQUEST_CREATED: 'MAINTENANCE_REQUEST_CREATED',
+  INSPECTION_STARTED: 'INSPECTION_STARTED',
+  INSPECTION_COMPLETED: 'INSPECTION_COMPLETED',
+  REPAIR_RECOMMENDED: 'REPAIR_RECOMMENDED',
+  REPAIR_STARTED: 'REPAIR_STARTED',
+  REPAIR_COMPLETED: 'REPAIR_COMPLETED',
+  RECYCLE_RECOMMENDED_ACTION: 'RECYCLE_RECOMMENDED_ACTION',
+  RECYCLE_RETURNED_FOR_REVIEW: 'RECYCLE_RETURNED_FOR_REVIEW',
+  RETIREMENT_APPROVED: 'RETIREMENT_APPROVED',
+
+  // ── Phase 3+: Collection / Handover / Recycling ─────────────────────
+  COLLECTION_SCHEDULED: 'COLLECTION_SCHEDULED',
+  ASSET_COLLECTED: 'ASSET_COLLECTED',
+  ASSET_HANDED_OVER: 'ASSET_HANDED_OVER',
+  HANDOVER_INITIATED: 'HANDOVER_INITIATED',
+  HANDOVER_COMPLETED: 'HANDOVER_COMPLETED',
+  RECYCLER_CREATED: 'RECYCLER_CREATED',
+  RECYCLER_VERIFIED: 'RECYCLER_VERIFIED',
+  RECYCLER_SUSPENDED: 'RECYCLER_SUSPENDED',
+  RECYCLER_REJECTED: 'RECYCLER_REJECTED',
+  RECYCLER_RECEIVED: 'RECYCLER_RECEIVED',
+  ASSET_RECEIVED: 'ASSET_RECEIVED',
+  RECEIPT_DISCREPANCY: 'RECEIPT_DISCREPANCY',
+  RECYCLING_STARTED: 'RECYCLING_STARTED',
+  RECYCLING_COMPLETED: 'RECYCLING_COMPLETED',
+  ASSET_RECYCLED: 'ASSET_RECYCLED',
+  CERTIFICATE_ISSUED: 'CERTIFICATE_ISSUED',
+  CERTIFICATE_GENERATED: 'CERTIFICATE_GENERATED',
+  CERTIFICATE_UPLOADED: 'CERTIFICATE_UPLOADED',
+  ASSET_CERTIFIED: 'ASSET_CERTIFIED',
+
+  // ── Phase 3: Recycling Request workflow ─────────────────────────────
+  RECYCLING_REQUEST_CREATED: 'RECYCLING_REQUEST_CREATED',
+  RECYCLING_REQUEST_ACCEPTED: 'RECYCLING_REQUEST_ACCEPTED',
+  RECYCLING_REQUEST_REJECTED: 'RECYCLING_REQUEST_REJECTED',
+  RECYCLING_REQUEST_CANCELLED: 'RECYCLING_REQUEST_CANCELLED',
+
+  // ── Phase 4: Collector Assignment & Pickup workflow ──────────────────
+  COLLECTOR_ASSIGNED: 'COLLECTOR_ASSIGNED',
+  COLLECTOR_REASSIGNED: 'COLLECTOR_REASSIGNED',
+  PICKUP_SCHEDULED: 'PICKUP_SCHEDULED',
+  ASSIGNMENT_ACKNOWLEDGED: 'ASSIGNMENT_ACKNOWLEDGED',
+  PICKUP_STARTED: 'PICKUP_STARTED',
+  ASSET_COLLECTED_BY_COLLECTOR: 'ASSET_COLLECTED_BY_COLLECTOR',
+  TRANSIT_STARTED: 'TRANSIT_STARTED',
+  ASSET_DELIVERED_TO_RECYCLER: 'ASSET_DELIVERED_TO_RECYCLER',
+};
+
+export const ASSET_STATUS_VALUES = Object.values(ASSET_STATUS);
+export const ASSET_CONDITION_VALUES = Object.values(ASSET_CONDITION);
+export const ASSET_TYPE_VALUES = Object.values(ASSET_TYPE);
+export const USER_ROLE_VALUES = Object.values(USER_ROLE);
+export const USER_STATUS_VALUES = Object.values(USER_STATUS);
+export const RECYCLER_VERIFICATION_STATUS_VALUES = Object.values(RECYCLER_VERIFICATION_STATUS);
+export const COLLECTION_STATUS_VALUES = Object.values(COLLECTION_STATUS);
+export const HANDOVER_STATUS_VALUES = Object.values(HANDOVER_STATUS);
+export const ASSIGNMENT_STATUS_VALUES = Object.values(ASSIGNMENT_STATUS);
+export const AUDIT_ACTION_VALUES = Object.values(AUDIT_ACTION);

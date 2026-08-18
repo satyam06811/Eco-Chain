@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+client/dist/
+client/build/
+server/dist/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local runtime/cache
+.cache/
+coverage/
+
+# Database backups / local dumps
+db_backup.json
+*.dump
+*.bak
+*.tmp
+
+# Uploaded/generated runtime files
+uploads/
+media/
+server/uploads/
+client/uploads/
+
+# Certificates/generated files
+generated-certificates/
+certificates/
+
+# Local test artifacts
+test-results/
+screenshots/
