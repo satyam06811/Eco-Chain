@@ -52,9 +52,9 @@ const PublicAssetPage = () => {
           <div className="flex items-center gap-2">
             <span className="text-2xl">♻️</span>
             <div>
-              <h2 className="brand-title text-lg">E-Waste Custody System</h2>
+              <h2 className="brand-title text-lg">Eco-Chain System</h2>
               <span className="text-xs text-emerald-400 font-semibold tracking-wider uppercase">
-                Official Chain-of-Custody Verification
+                Official E-Waste Verification
               </span>
             </div>
           </div>

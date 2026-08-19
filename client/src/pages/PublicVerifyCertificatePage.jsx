@@ -97,12 +97,12 @@ const PublicVerifyCertificatePage = () => {
             Verify Digital Recycling Certificate
           </h1>
           <p className="text-sm text-slate-400 max-w-lg mx-auto">
-            Validate the authenticity, chain-of-custody, and cryptographic authorization of an official E-WasteTrack recycling certificate.
+            Validate the authenticity, chain-of-custody, and cryptographic authorization of an official Eco-Chain recycling certificate.
           </p>
         </div>
 
         {/* Search Input Box */}
-        <form onSubmit={handleSearch} className="relative flex items-center gap-2 max-w-xl mx-auto">
+        <form onSubmit={handleSearch} className="relative flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-xl mx-auto w-full">
           <div className="relative flex-1">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
@@ -116,7 +116,7 @@ const PublicVerifyCertificatePage = () => {
           <button
             type="submit"
             disabled={loading}
-            className="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-sm font-semibold transition shadow-md shadow-emerald-950 disabled:opacity-50"
+            className="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-sm font-semibold transition shadow-md shadow-emerald-950 disabled:opacity-50 text-center"
           >
             {loading ? 'Verifying...' : 'Verify'}
           </button>
@@ -245,8 +245,8 @@ const PublicVerifyCertificatePage = () => {
 
       {/* Footer */}
       <footer className="border-t border-slate-800/80 bg-slate-950 py-6 text-center text-xs text-slate-400">
-        <p>E-WasteTrack • Digital Chain-of-Custody & Safe E-Waste Disposal Platform</p>
-        <p className="text-[10px] text-slate-400 mt-1">Ministry of Electronics & IT (MeitY) • Smart India Hackathon 2026</p>
+        <p>Eco-Chain • Digital Chain-of-Custody &amp; Safe E-Waste Disposal Platform</p>
+        <p className="text-[10px] text-slate-400 mt-1">Ministry of Electronics &amp; IT (MeitY) • Smart India Hackathon 2026</p>
       </footer>
     </div>
   );

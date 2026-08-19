@@ -294,6 +294,11 @@ export const verifyRecycler = async (req, res) => {
     recycler.verificationStatus = targetStatus;
     recycler.verificationDate = new Date();
     recycler.verifiedBy = req.user._id;
+    if (targetStatus === 'VERIFIED') {
+      if (!recycler.licenseNumber || recycler.licenseNumber.startsWith('PEND-') || recycler.licenseNumber.includes('PENDING')) {
+        recycler.licenseNumber = `CPCB-VERIFIED-${recycler.recyclerId || Date.now().toString().slice(-4)}`;
+      }
+    }
     if (remarks) recycler.remarks = remarks.trim();
 
     const updatedRecycler = await recycler.save();

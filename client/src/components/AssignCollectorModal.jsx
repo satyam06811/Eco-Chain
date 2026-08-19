@@ -68,80 +68,80 @@ const AssignCollectorModal = ({ request, onClose, onSuccess }) => {
   const activeCollectors = collectors.filter((c) => c.status === 'ACTIVE');
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div className="modal-backdrop" onClick={onClose}>
       <div
-        className="modal-container"
-        style={{ maxWidth: '520px' }}
+        className="modal-card"
+        style={{ maxWidth: '540px' }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
             <div style={{
-              width: '2rem', height: '2rem', borderRadius: '8px',
-              background: 'linear-gradient(135deg,#0ea5e9,#6366f1)',
+              width: '2.25rem', height: '2.25rem', borderRadius: '10px',
+              background: 'linear-gradient(135deg, #0ea5e9, #6366f1)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
-              <UserCheck style={{ width: '1rem', height: '1rem', color: '#fff' }} />
+              <UserCheck style={{ width: '1.1rem', height: '1.1rem', color: '#fff' }} />
             </div>
             <div>
-              <h2 className="modal-title" style={{ margin: 0 }}>Assign Collector</h2>
-              <p style={{ margin: 0, fontSize: '0.75rem', opacity: 0.6 }}>
-                Request {request.requestId}
+              <h2 className="modal-title" style={{ margin: 0 }}>Assign Collector / Staff</h2>
+              <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                Request ID: {request.requestId}
               </p>
             </div>
           </div>
-          <button className="modal-close-btn" onClick={onClose} aria-label="Close">
+          <button className="modal-close-btn" onClick={onClose} aria-label="Close modal">
             <X style={{ width: '1rem', height: '1rem' }} />
           </button>
         </div>
 
         {/* Asset summary */}
         <div style={{
-          margin: '0.5rem 1.5rem 1rem',
-          padding: '0.75rem 1rem',
+          margin: '1rem 1.5rem 0.5rem',
+          padding: '0.85rem 1.1rem',
           borderRadius: '10px',
-          background: 'var(--bg-secondary)',
+          background: 'var(--bg-main)',
           border: '1px solid var(--border-color)',
           fontSize: '0.82rem',
         }}>
-          <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
-            <span><strong>Asset:</strong> {request.asset?.assetId || '—'}</span>
-            <span><strong>Type:</strong> {request.asset?.type || '—'}</span>
-            <span><strong>Org:</strong> {request.organization?.name || (typeof request.organization === 'string' ? request.organization : '—')}</span>
+          <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+            <span><strong style={{ color: 'var(--text-muted)' }}>Asset:</strong> <span style={{ fontWeight: 700, color: 'var(--text-main)' }}>{request.asset?.assetId || '—'}</span></span>
+            <span><strong style={{ color: 'var(--text-muted)' }}>Type:</strong> <span style={{ fontWeight: 600, color: 'var(--text-main)' }}>{request.asset?.type || '—'}</span></span>
+            <span><strong style={{ color: 'var(--text-muted)' }}>Org:</strong> <span style={{ fontWeight: 600, color: 'var(--text-main)' }}>{request.organization?.name || (typeof request.organization === 'string' ? request.organization : '—')}</span></span>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} style={{ padding: '0 1.5rem 1.5rem' }}>
+        <form onSubmit={handleSubmit} style={{ padding: '1rem 1.5rem 1.5rem' }}>
           {/* Collector select */}
-          <div className="form-group" style={{ marginBottom: '1rem' }}>
-            <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <UserCheck style={{ width: '0.85rem', height: '0.85rem' }} />
-              Collector <span style={{ color: '#ef4444' }}>*</span>
+          <div className="form-group" style={{ marginBottom: '1.25rem' }}>
+            <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.5rem', fontWeight: 600, fontSize: '0.85rem' }}>
+              <UserCheck style={{ width: '0.9rem', height: '0.9rem', color: 'var(--primary)' }} />
+              <span>Select Collector</span> <span style={{ color: '#ef4444' }}>*</span>
             </label>
             {loadingCollectors ? (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem', fontSize: '0.82rem', opacity: 0.7 }}>
-                <Loader2 style={{ width: '0.9rem', height: '0.9rem' }} className="spin" />
-                Loading collectors…
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '1rem', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                <Loader2 style={{ width: '1rem', height: '1rem' }} className="spin" />
+                Loading authorized company collectors…
               </div>
             ) : activeCollectors.length === 0 ? (
               <div style={{
-                padding: '0.75rem 1rem', borderRadius: '8px',
+                padding: '0.85rem 1rem', borderRadius: '8px',
                 background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.25)',
                 color: '#ef4444', fontSize: '0.82rem',
               }}>
-                No active collectors found for your company. Register a COLLECTOR user first.
+                No active collectors found for your company. Please register a Recycler Staff / Collector user first.
               </div>
             ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', maxHeight: '200px', overflowY: 'auto', paddingRight: '0.25rem' }}>
                 {activeCollectors.map((c) => (
                   <label
                     key={c._id}
                     style={{
                       display: 'flex', alignItems: 'center', gap: '0.75rem',
                       padding: '0.75rem 1rem', borderRadius: '10px', cursor: 'pointer',
-                      border: `1px solid ${selectedCollector === c._id ? 'var(--primary)' : 'var(--border-color)'}`,
-                      background: selectedCollector === c._id ? 'rgba(99,102,241,0.08)' : 'var(--bg-secondary)',
+                      border: `1.5px solid ${selectedCollector === c._id ? 'var(--primary)' : 'var(--border-color)'}`,
+                      background: selectedCollector === c._id ? 'var(--primary-muted)' : 'var(--bg-main)',
                       transition: 'all 0.15s ease',
                     }}
                   >
@@ -151,13 +151,13 @@ const AssignCollectorModal = ({ request, onClose, onSuccess }) => {
                       value={c._id}
                       checked={selectedCollector === c._id}
                       onChange={() => setSelectedCollector(c._id)}
-                      style={{ accentColor: 'var(--primary)' }}
+                      style={{ accentColor: 'var(--primary)', cursor: 'pointer' }}
                     />
-                    <div style={{ flex: 1 }}>
-                      <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>{c.name}</div>
-                      <div style={{ fontSize: '0.75rem', opacity: 0.65 }}>{c.email} · {c.phone || 'No phone'}</div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text-main)' }}>{c.name}</div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{c.email} {c.phone ? `• ${c.phone}` : ''}</div>
                     </div>
-                    <div style={{ fontSize: '0.72rem', opacity: 0.6 }}>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
                       {c.activeAssignments ?? 0} active job{c.activeAssignments !== 1 ? 's' : ''}
                     </div>
                     <StatusBadge status={c.status} size="sm" />
@@ -168,62 +168,91 @@ const AssignCollectorModal = ({ request, onClose, onSuccess }) => {
           </div>
 
           {/* Scheduled pickup (optional) */}
-          <div className="form-group" style={{ marginBottom: '1rem' }}>
-            <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <Calendar style={{ width: '0.85rem', height: '0.85rem' }} />
-              Scheduled Pickup Date &amp; Time <span style={{ fontSize: '0.7rem', opacity: 0.6 }}>(optional)</span>
+          <div className="form-group" style={{ marginBottom: '1.25rem' }}>
+            <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.5rem', fontWeight: 600, fontSize: '0.85rem' }}>
+              <Calendar style={{ width: '0.9rem', height: '0.9rem', color: 'var(--primary)' }} />
+              <span>Scheduled Pickup Date &amp; Time</span>
+              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 400 }}>(optional)</span>
             </label>
             <input
               type="datetime-local"
-              className="form-input"
               value={scheduledPickupAt}
               onChange={(e) => setScheduledPickupAt(e.target.value)}
               min={new Date().toISOString().slice(0, 16)}
+              style={{
+                width: '100%',
+                padding: '0.65rem 0.9rem',
+                borderRadius: '8px',
+                border: '1.5px solid var(--border-color)',
+                background: 'var(--bg-main)',
+                color: 'var(--text-main)',
+                fontSize: '0.85rem',
+              }}
             />
           </div>
 
           {/* Pickup location (optional) */}
-          <div className="form-group" style={{ marginBottom: '1rem' }}>
-            <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <MapPin style={{ width: '0.85rem', height: '0.85rem' }} />
-              Pickup Location <span style={{ fontSize: '0.7rem', opacity: 0.6 }}>(defaults to asset location)</span>
+          <div className="form-group" style={{ marginBottom: '1.25rem' }}>
+            <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.5rem', fontWeight: 600, fontSize: '0.85rem' }}>
+              <MapPin style={{ width: '0.9rem', height: '0.9rem', color: 'var(--primary)' }} />
+              <span>Pickup Location</span>
+              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 400 }}>(defaults to asset location)</span>
             </label>
             <input
               type="text"
-              className="form-input"
               value={pickupLocation}
               onChange={(e) => setPickupLocation(e.target.value)}
               placeholder={request.asset?.location || 'e.g. Room 204, IT Block'}
+              style={{
+                width: '100%',
+                padding: '0.65rem 0.9rem',
+                borderRadius: '8px',
+                border: '1.5px solid var(--border-color)',
+                background: 'var(--bg-main)',
+                color: 'var(--text-main)',
+                fontSize: '0.85rem',
+              }}
             />
           </div>
 
           {/* Notes (optional) */}
           <div className="form-group" style={{ marginBottom: '1.25rem' }}>
-            <label className="form-label">Notes for Collector <span style={{ fontSize: '0.7rem', opacity: 0.6 }}>(optional)</span></label>
+            <label className="form-label" style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 600, fontSize: '0.85rem' }}>
+              <span>Notes for Collector</span>
+              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 400, marginLeft: '0.35rem' }}>(optional)</span>
+            </label>
             <textarea
-              className="form-input"
               rows={2}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Any special instructions for the collector…"
-              style={{ resize: 'vertical' }}
+              style={{
+                width: '100%',
+                padding: '0.65rem 0.9rem',
+                borderRadius: '8px',
+                border: '1.5px solid var(--border-color)',
+                background: 'var(--bg-main)',
+                color: 'var(--text-main)',
+                fontSize: '0.85rem',
+                resize: 'vertical',
+              }}
             />
           </div>
 
           {/* Error */}
           {error && (
             <div style={{
-              marginBottom: '1rem', padding: '0.75rem 1rem', borderRadius: '8px',
+              marginBottom: '1.25rem', padding: '0.75rem 1rem', borderRadius: '8px',
               background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.25)',
               color: '#ef4444', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '0.5rem',
             }}>
               <AlertCircle style={{ width: '0.9rem', height: '0.9rem', flexShrink: 0 }} />
-              {error}
+              <span>{error}</span>
             </div>
           )}
 
           {/* Actions */}
-          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', paddingTop: '0.5rem' }}>
             <button type="button" className="btn btn-secondary" onClick={onClose} disabled={submitting}>
               Cancel
             </button>
@@ -231,6 +260,7 @@ const AssignCollectorModal = ({ request, onClose, onSuccess }) => {
               type="submit"
               className="btn btn-primary"
               disabled={submitting || !selectedCollector || loadingCollectors}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
             >
               {submitting ? (
                 <><Loader2 style={{ width: '0.9rem', height: '0.9rem' }} className="spin" /> Assigning…</>

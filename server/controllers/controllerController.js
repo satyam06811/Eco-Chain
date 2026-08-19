@@ -94,6 +94,12 @@ export const verifyRecycler = async (req, res) => {
     if (!recycler) return res.status(404).json({ success: false, message: 'Recycler not found' });
 
     recycler.verificationStatus = status;
+    if (status === 'VERIFIED') {
+      recycler.verificationDate = new Date();
+      if (!recycler.licenseNumber || recycler.licenseNumber.startsWith('PEND-') || recycler.licenseNumber.includes('PENDING')) {
+        recycler.licenseNumber = `CPCB-VERIFIED-${recycler.recyclerId || Date.now().toString().slice(-4)}`;
+      }
+    }
     await recycler.save();
 
     res.status(200).json({ success: true, message: `Recycler marked as ${status}`, data: recycler });

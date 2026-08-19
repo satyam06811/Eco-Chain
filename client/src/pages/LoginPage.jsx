@@ -24,6 +24,7 @@ const LoginPage = () => {
     organizationType: 'College',
     organizationId: '',
     companyName: '',
+    companyId: '',
     recyclerId: '',
     phone: '',
   });
@@ -252,9 +253,20 @@ const LoginPage = () => {
 
               {formData.role === 'RECYCLER_STAFF' && (
                 <div className="input-group">
-                  <label>Recycler ID</label>
+                  <label>Company ID</label>
                   <div className="input-field-wrapper">
-                    <input style={{paddingLeft:'1rem'}} type="text" name="recyclerId" placeholder="e.g. RCL-001" value={formData.recyclerId} onChange={handleInputChange} required />
+                    <input
+                      style={{ paddingLeft: '1rem' }}
+                      type="text"
+                      name="companyId"
+                      placeholder="e.g. RCL-3649"
+                      value={formData.companyId || formData.recyclerId}
+                      onChange={(e) => {
+                        setFormData({ ...formData, companyId: e.target.value, recyclerId: e.target.value });
+                        setFormError('');
+                      }}
+                      required
+                    />
                   </div>
                 </div>
               )}

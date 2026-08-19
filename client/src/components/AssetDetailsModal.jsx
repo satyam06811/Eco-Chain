@@ -227,7 +227,7 @@ const AssetDetailsModal = ({ assetId, isOpen, onClose, onRefresh }) => {
   };
 
   const handleActionSuccess = (msg) => {
-    fetchDetails();
+    fetchAssetData();
     if (onRefresh) onRefresh();
   };
 

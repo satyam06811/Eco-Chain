@@ -8,6 +8,7 @@ import MaintenanceRequest, {
 import {
   ASSET_STATUS,
   AUDIT_ACTION,
+  ASSET_CONDITION,
 } from '../models/enums.js';
 
 // ─── ID Generator ───────────────────────────────────────────────────────────
@@ -116,6 +117,7 @@ export const reportProblem = async (req, res) => {
     // Update Asset
     const prevStatus = asset.status;
     asset.status = ASSET_STATUS.MAINTENANCE_PENDING;
+    asset.condition = ASSET_CONDITION.DEFECTIVE;
     asset.maintenanceDetails = {
       currentRequest: request._id,
       problemDescription: problemDescription.trim(),
@@ -542,6 +544,7 @@ export const completeRepair = async (req, res) => {
 
     // Then: return to ACTIVE
     asset.status = ASSET_STATUS.ACTIVE;
+    asset.condition = ASSET_CONDITION.WORKING;
     asset.maintenanceDetails = {
       currentRequest: null,
       problemDescription: asset.maintenanceDetails?.problemDescription || '',

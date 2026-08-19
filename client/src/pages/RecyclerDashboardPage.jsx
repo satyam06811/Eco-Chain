@@ -67,6 +67,7 @@ const RecyclerDashboardPage = () => {
   // Phase 4: View request details modal
   const [viewingRequest, setViewingRequest] = useState(null);
 
+  const [facilityInfo, setFacilityInfo] = useState(null);
   const [stats, setStats] = useState({
     pending: 0,
     received: 0,
@@ -116,6 +117,9 @@ const RecyclerDashboardPage = () => {
 
       // Phase 5: Handovers / Processing Inventory
       const response = await assetService.getRecyclerHandovers(searchTerm);
+      if (response.recyclerCompany) {
+        setFacilityInfo(response.recyclerCompany);
+      }
       setPendingAssets(response.pendingAssets || response.pending || []);
       setReceivedAssets(response.receivedAssets || response.received || []);
       setRecyclingAssets(response.recyclingAssets || response.recycling || []);
@@ -223,6 +227,12 @@ const RecyclerDashboardPage = () => {
     }
   };
 
+  const recObj = facilityInfo || (typeof user?.recyclerCompany === 'object' ? user?.recyclerCompany : null);
+  const companyName = recObj?.companyName || user?.companyName || 'Recycling Facility';
+  const recyclerId = recObj?.recyclerId || user?.recyclerId || '';
+  const verificationStatus = recObj?.verificationStatus || 'PENDING';
+  const isVerified = verificationStatus === 'VERIFIED';
+
   return (
     <div className="asset-management-page">
       {/* Welcome Banner */}
@@ -233,8 +243,66 @@ const RecyclerDashboardPage = () => {
           </div>
           <h1>Recycler Facility Dashboard</h1>
           <p>
-            Logged in as <strong>{user?.name}</strong> ({user?.organization || 'Authorized Recycler'}). Manage incoming handovers, physical receipt, hardware recycling, and official CPCB destruction certificates.
+            Logged in as <strong>{user?.name}</strong> ({companyName}). Manage incoming handovers, physical receipt, hardware recycling, and official CPCB destruction certificates.
           </p>
+
+          {/* Recycler Facility Details: Name, Recycler ID, License Status */}
+          {(companyName || recyclerId) && (
+            <div
+              style={{
+                marginTop: '0.85rem',
+                padding: '0.65rem 1rem',
+                borderRadius: '10px',
+                background: 'rgba(255, 255, 255, 0.08)',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '1.25rem',
+                flexWrap: 'wrap',
+                fontSize: '0.85rem',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <Building style={{ width: '0.95rem', height: '0.95rem', color: '#a78bfa' }} />
+                <span style={{ fontWeight: 700, color: '#ffffff' }}>{companyName}</span>
+              </div>
+              {recyclerId && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                  <span style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.75rem' }}>Recycler ID:</span>
+                  <span
+                    style={{
+                      fontWeight: 800,
+                      fontFamily: 'monospace',
+                      background: 'rgba(139, 92, 246, 0.25)',
+                      color: '#c4b5fd',
+                      padding: '0.15rem 0.5rem',
+                      borderRadius: '6px',
+                      border: '1px solid rgba(139, 92, 246, 0.4)',
+                      fontSize: '0.8rem',
+                    }}
+                  >
+                    {recyclerId}
+                  </span>
+                </div>
+              )}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                <span style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.75rem' }}>License:</span>
+                <span
+                  style={{
+                    fontWeight: 700,
+                    color: isVerified ? '#34d399' : '#fbbf24',
+                    background: isVerified ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)',
+                    border: isVerified ? '1px solid rgba(16, 185, 129, 0.35)' : '1px solid rgba(245, 158, 11, 0.35)',
+                    padding: '0.15rem 0.5rem',
+                    borderRadius: '6px',
+                    fontSize: '0.75rem',
+                  }}
+                >
+                  {isVerified ? 'VERIFIED' : 'PENDING'}
+                </span>
+              </div>
+            </div>
+          )}
         </div>
         <div className="role-hero-badge">
           <RefreshCw className="w-12 h-12 text-purple-400" />

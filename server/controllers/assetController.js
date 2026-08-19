@@ -1137,6 +1137,7 @@ export const getRecyclerHandovers = async (req, res) => {
 
     return res.status(200).json({
       success: true,
+      recyclerCompany: userRecycler,
       pendingCount: pendingAssets.length,
       receivedCount: receivedAssets.length,
       recyclingCount: recyclingAssets.length,

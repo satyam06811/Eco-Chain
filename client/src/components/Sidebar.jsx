@@ -15,6 +15,7 @@ import {
   Wrench,
   ShieldCheck,
   Truck,
+  X,
 } from 'lucide-react';
 
 
@@ -105,9 +106,17 @@ const Sidebar = ({ isOpen, onClose }) => {
           <RefreshCw style={{ width: '1.1rem', height: '1.1rem', color: '#ffffff' }} />
         </div>
         <div className="sidebar-brand-text">
-          <span className="brand-name">E-Waste Custody</span>
-          <span className="brand-tag">Chain-of-Custody System</span>
+          <span className="brand-name">Eco-Chain</span>
+          <span className="brand-tag">E-Waste Platform</span>
         </div>
+        <button
+          onClick={onClose}
+          className="sidebar-mobile-close-btn"
+          title="Close navigation"
+          aria-label="Close navigation sidebar"
+        >
+          <X style={{ width: '1.1rem', height: '1.1rem' }} />
+        </button>
       </div>
 
       {/* Navigation */}

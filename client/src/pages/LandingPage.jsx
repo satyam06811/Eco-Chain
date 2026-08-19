@@ -95,7 +95,7 @@ const LandingPage = () => {
                   lineHeight: 1.2,
                 }}
               >
-                E-Waste Custody Platform
+                Eco-Chain
               </span>
               <span
                 style={{
@@ -107,7 +107,7 @@ const LandingPage = () => {
                   display: 'block',
                 }}
               >
-                Government & Institutional Chain-of-Custody
+                Government & Institutional E-Waste Platform
               </span>
             </div>
           </div>
@@ -389,7 +389,7 @@ const LandingPage = () => {
             </div>
             <div>
               <span style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text-main)', display: 'block' }}>
-                E-Waste Chain-of-Custody Management System
+                Eco-Chain Management System
               </span>
               <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                 Institutional Audit Engine • CPCB Compliance & Environmental Protection
@@ -407,7 +407,7 @@ const LandingPage = () => {
               Asset Verification
             </Link>
             <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', opacity: 0.7 }}>
-              © {new Date().getFullYear()} E-Waste CoC Platform
+              © {new Date().getFullYear()} Eco-Chain Platform
             </span>
           </div>
         </div>

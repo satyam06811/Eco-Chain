@@ -73,6 +73,21 @@ const ControllerLoginPage = () => {
           >
             {loading ? 'Authenticating...' : 'Authorize Access'}
           </button>
+
+          <div style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid #334155', textAlign: 'center' }}>
+            <button
+              type="button"
+              onClick={() => {
+                setEmail('controller@ewastetrack.gov.in');
+                setPassword('Controller#2026');
+              }}
+              style={{ background: 'transparent', border: '1px dashed #475569', color: '#94a3b8', padding: '0.4rem 0.8rem', borderRadius: '6px', fontSize: '0.75rem', cursor: 'pointer', transition: 'all 0.2s ease' }}
+              onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#ef4444'; e.currentTarget.style.color = '#f87171'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#475569'; e.currentTarget.style.color = '#94a3b8'; }}
+            >
+              Fill Controller Credentials
+            </button>
+          </div>
         </form>
       </div>
     </div>

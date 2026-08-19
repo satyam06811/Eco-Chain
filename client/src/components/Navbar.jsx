@@ -59,8 +59,8 @@ const Navbar = ({ onToggleSidebar }) => {
             </button>
           )}
 
-          <Link to="/" className="navbar-brand" aria-label="E-Waste Custody Platform home">
-            <span className="brand-title">E-Waste Custody</span>
+          <Link to="/" className="navbar-brand" aria-label="Eco-Chain home">
+            <span className="brand-title">Eco-Chain</span>
             <span className="brand-subtitle">Chain-of-Custody Platform</span>
           </Link>
 

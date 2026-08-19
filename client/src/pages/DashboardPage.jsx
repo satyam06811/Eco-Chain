@@ -91,6 +91,10 @@ const DashboardPage = () => {
   const orgId = orgObj?.organizationId || '';
   const orgType = orgObj?.type || user?.organizationType || 'College';
 
+  const recObj = typeof user?.recyclerCompany === 'object' ? user?.recyclerCompany : null;
+  const recName = recObj?.companyName || user?.companyName || '';
+  const recyclerId = recObj?.recyclerId || user?.recyclerId || '';
+
   // Get current time greeting
   const getGreeting = () => {
     const h = new Date().getHours();
@@ -265,6 +269,66 @@ const DashboardPage = () => {
                   </span>
                 </div>
               )}
+            </div>
+          )}
+
+          {/* Recycler Details: Name, Recycler ID, Status */}
+          {(role === 'RECYCLER' || role === 'RECYCLER_ADMIN' || role === 'RECYCLER_STAFF') && (recName || recyclerId) && (
+            <div
+              style={{
+                marginTop: '0.85rem',
+                padding: '0.65rem 1rem',
+                borderRadius: '10px',
+                background: 'rgba(255, 255, 255, 0.08)',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '1.25rem',
+                flexWrap: 'wrap',
+                fontSize: '0.85rem',
+              }}
+            >
+              {recName && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <Factory style={{ width: '0.95rem', height: '0.95rem', color: '#a78bfa' }} />
+                  <span style={{ fontWeight: 700, color: '#ffffff' }}>{recName}</span>
+                </div>
+              )}
+              {recyclerId && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                  <span style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.75rem' }}>Recycler ID:</span>
+                  <span
+                    style={{
+                      fontWeight: 800,
+                      fontFamily: 'monospace',
+                      background: 'rgba(139, 92, 246, 0.25)',
+                      color: '#c4b5fd',
+                      padding: '0.15rem 0.5rem',
+                      borderRadius: '6px',
+                      border: '1px solid rgba(139, 92, 246, 0.4)',
+                      fontSize: '0.8rem',
+                    }}
+                  >
+                    {recyclerId}
+                  </span>
+                </div>
+              )}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                <span style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.75rem' }}>License:</span>
+                <span
+                  style={{
+                    fontWeight: 700,
+                    color: recObj?.verificationStatus === 'VERIFIED' ? '#34d399' : '#fbbf24',
+                    background: recObj?.verificationStatus === 'VERIFIED' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)',
+                    border: recObj?.verificationStatus === 'VERIFIED' ? '1px solid rgba(16, 185, 129, 0.35)' : '1px solid rgba(245, 158, 11, 0.35)',
+                    padding: '0.15rem 0.5rem',
+                    borderRadius: '6px',
+                    fontSize: '0.75rem',
+                  }}
+                >
+                  {recObj?.verificationStatus === 'VERIFIED' ? 'VERIFIED' : 'PENDING'}
+                </span>
+              </div>
             </div>
           )}
         </div>
