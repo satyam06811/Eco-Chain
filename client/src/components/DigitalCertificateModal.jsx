@@ -36,7 +36,13 @@ const DigitalCertificateModal = ({ isOpen, onClose, certificate, asset }) => {
   const issueDate = cert.certificateDate || cert.issuedAt || new Date().toISOString();
   const completedDate = cert.completedAt || cert.certificateDate || issueDate;
   const digitalSignature = cert.digitalSignature || 'EWASTE-HMAC-SHA256-SIGNATURE-VERIFIED';
-  const verificationUrl = cert.verificationUrl || `https://eco-chain-custody.vercel.app/verify/${certNumber}`;
+
+  const liveBaseUrl = typeof window !== 'undefined' && window.location?.origin
+    ? window.location.origin
+    : 'https://eco-chain-custody.vercel.app';
+  const rawVerificationUrl = cert.verificationUrl || `${liveBaseUrl}/verify/${certNumber}`;
+  const verificationUrl = rawVerificationUrl.replace(/^http:\/\/(localhost|127\.0\.0\.1):5173/, liveBaseUrl);
+  const liveCertificateQr = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(verificationUrl)}`;
 
   const statement =
     cert.statement ||
@@ -224,13 +230,7 @@ const DigitalCertificateModal = ({ isOpen, onClose, certificate, asset }) => {
 
               {/* QR Code Verification Link */}
               <div className="flex flex-col items-center gap-2 p-3 bg-white rounded-lg shadow-md shrink-0">
-                {cert.qrCode ? (
-                  <img src={cert.qrCode} alt="QR Verification" className="w-24 h-24" />
-                ) : (
-                  <div className="w-24 h-24 flex items-center justify-center bg-slate-100 rounded text-slate-800">
-                    <QrCode className="w-16 h-16 text-emerald-800" />
-                  </div>
-                )}
+                <img src={liveCertificateQr} alt="QR Verification" className="w-24 h-24" />
                 <a
                   href={verificationUrl}
                   target="_blank"

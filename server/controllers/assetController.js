@@ -120,7 +120,8 @@ const generateUniqueCertificateNumber = async () => {
 };
 
 const ensureAssetQRCode = async (asset) => {
-  if (!asset.qrCode || !asset.qrUrl || asset.qrCode === asset.assetId) {
+  const isLocal = !asset.qrUrl || asset.qrUrl.includes('localhost:5173') || asset.qrUrl.includes('127.0.0.1:5173');
+  if (!asset.qrCode || !asset.qrUrl || asset.qrCode === asset.assetId || isLocal) {
     try {
       const qrResult = await generateAssetQRCode(asset.assetId);
       asset.qrUrl = qrResult.qrUrl;

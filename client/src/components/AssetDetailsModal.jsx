@@ -143,11 +143,19 @@ const AssetDetailsModal = ({ assetId, isOpen, onClose, onRefresh }) => {
     }
   };
 
+  const liveBaseUrl = typeof window !== 'undefined' && window.location?.origin
+    ? window.location.origin
+    : 'https://eco-chain-custody.vercel.app';
+  const displayQrUrl = (assetData?.qrUrl || `${liveBaseUrl}/asset/${assetData?.assetId}`)
+    .replace(/^http:\/\/(localhost|127\.0\.0\.1):5173/, liveBaseUrl);
+  const liveAssetQrImage = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(displayQrUrl)}`;
+
   const handleDownloadQR = () => {
-    if (!assetData?.qrCode) return;
+    if (!assetData) return;
     const link = document.createElement('a');
-    link.href = assetData.qrCode;
+    link.href = liveAssetQrImage;
     link.download = `${assetData.assetId}_QR.png`;
+    link.target = '_blank';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -180,7 +188,7 @@ const AssetDetailsModal = ({ assetId, isOpen, onClose, onRefresh }) => {
             <div class="tag-header">♻️ E-Waste Custody Tag</div>
             <div class="asset-id">${assetData.assetId}</div>
             <div class="asset-name">${assetData.name}</div>
-            <img class="qr-img" src="${assetData.qrCode}" alt="QR Tag" />
+            <img class="qr-img" src="${liveAssetQrImage}" alt="QR Tag" />
             <div class="tag-details">
               <div class="detail-row"><span>Type:</span> <strong>${assetData.type}</strong></div>
               <div class="detail-row"><span>Dept:</span> <strong>${assetData.department}</strong></div>
@@ -559,17 +567,11 @@ const AssetDetailsModal = ({ assetId, isOpen, onClose, onRefresh }) => {
               {/* QR Code Section Card */}
               <div className="qr-preview-card">
                 <div className="qr-preview-left">
-                  {assetData.qrCode ? (
-                    <img
-                      src={assetData.qrCode}
-                      alt={`QR Code for ${assetData.assetId}`}
-                      className="qr-image"
-                    />
-                  ) : (
-                    <div className="qr-placeholder">
-                      <QrCode className="w-12 h-12 text-gray-500" />
-                    </div>
-                  )}
+                  <img
+                    src={liveAssetQrImage}
+                    alt={`QR Code for ${assetData.assetId}`}
+                    className="qr-image"
+                  />
                 </div>
 
                 <div className="qr-preview-right">
@@ -581,12 +583,12 @@ const AssetDetailsModal = ({ assetId, isOpen, onClose, onRefresh }) => {
                     Scannable reference code linking directly to the public custody verification URL:
                   </p>
                   <a
-                    href={assetData.qrUrl}
+                    href={displayQrUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="qr-url-link"
                   >
-                    {assetData.qrUrl} <ExternalLink className="w-3.5 h-3.5 inline ml-1" />
+                    {displayQrUrl} <ExternalLink className="w-3.5 h-3.5 inline ml-1" />
                   </a>
 
                   <div className="qr-buttons-group">
