@@ -34,7 +34,8 @@ export const generateCertificatePDF = async ({
       const writeStream = fs.createWriteStream(filePath);
 
       // Generate QR Code Buffer
-      const qrDataUrl = verificationUrl || `http://localhost:5173/verify/${certificateNumber}`;
+      const clientBase = (process.env.CLIENT_URL || 'https://eco-chain-custody.vercel.app').replace(/\/$/, '');
+      const qrDataUrl = verificationUrl || `${clientBase}/verify/${certificateNumber}`;
       const qrBuffer = await QRCode.toBuffer(qrDataUrl, {
         errorCorrectionLevel: 'H',
         type: 'png',

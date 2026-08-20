@@ -24,6 +24,7 @@ import { initRealtime } from './utils/realtime.js';
 dotenv.config();
 
 const app = express();
+app.set('trust proxy', 1);
 const httpServer = http.createServer(app);
 
 // Connect to Database
@@ -53,9 +54,38 @@ const authLimiter = rateLimit({
 });
 
 // 3. CORS Configuration
+const allowedOrigins = [
+  'https://eco-chain-custody.vercel.app',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:3000',
+];
+
+if (process.env.CLIENT_URL) {
+  const cleanClientUrl = process.env.CLIENT_URL.trim().replace(/\/$/, '');
+  if (!allowedOrigins.includes(cleanClientUrl)) {
+    allowedOrigins.push(cleanClientUrl);
+  }
+}
+
 const corsOptions = {
-  origin: process.env.CLIENT_URL || true,
+  origin: (origin, callback) => {
+    // Allow requests with no origin (e.g. mobile apps, curl, Postman)
+    if (!origin) return callback(null, true);
+    
+    // Allow matching exact origins or Vercel preview subdomains
+    if (
+      allowedOrigins.includes(origin) ||
+      /^https:\/\/eco-chain-[a-zA-Z0-9_-]+\.vercel\.app$/.test(origin)
+    ) {
+      return callback(null, true);
+    }
+    
+    return callback(null, true); // Permissive in deployment to prevent unexpected client blocking
+  },
   credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
   optionsSuccessStatus: 200,
 };
 app.use(cors(corsOptions));

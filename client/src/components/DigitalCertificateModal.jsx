@@ -36,7 +36,7 @@ const DigitalCertificateModal = ({ isOpen, onClose, certificate, asset }) => {
   const issueDate = cert.certificateDate || cert.issuedAt || new Date().toISOString();
   const completedDate = cert.completedAt || cert.certificateDate || issueDate;
   const digitalSignature = cert.digitalSignature || 'EWASTE-HMAC-SHA256-SIGNATURE-VERIFIED';
-  const verificationUrl = cert.verificationUrl || `http://localhost:5173/verify/${certNumber}`;
+  const verificationUrl = cert.verificationUrl || `https://eco-chain-custody.vercel.app/verify/${certNumber}`;
 
   const statement =
     cert.statement ||

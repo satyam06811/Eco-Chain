@@ -661,7 +661,8 @@ export const generateCertificate = async (req, res) => {
     // ── 3. AUTOMATIC CERTIFICATE GENERATION ──
     const certificateNumber = await generateUniqueCertificateId();
     const issuedAt = new Date();
-    const verificationUrl = `http://localhost:5173/verify/${certificateNumber}`;
+    const clientBase = (process.env.CLIENT_URL || 'https://eco-chain-custody.vercel.app').replace(/\/$/, '');
+    const verificationUrl = `${clientBase}/verify/${certificateNumber}`;
 
     // 3.1 Organization Details
     const org = asset.organization;

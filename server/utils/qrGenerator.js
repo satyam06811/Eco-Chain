@@ -7,7 +7,7 @@ import QRCode from 'qrcode';
  */
 export const generateAssetQRCode = async (assetId) => {
   try {
-    const baseUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+    const baseUrl = (process.env.CLIENT_URL || 'https://eco-chain-custody.vercel.app').replace(/\/$/, '');
     const publicUrl = `${baseUrl}/asset/${assetId}`;
 
     const dataUrl = await QRCode.toDataURL(publicUrl, {
