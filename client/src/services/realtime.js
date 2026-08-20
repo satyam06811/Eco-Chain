@@ -9,7 +9,7 @@ const listeners = new Map();
 export const getSocket = () => {
   if (!socket) {
     const token = localStorage.getItem('token');
-    socket = io('http://localhost:5000', {
+    socket = io('https://eco-chain.onrender.com', {
       auth: { token },
       query: { token },
       transports: ['websocket', 'polling'],

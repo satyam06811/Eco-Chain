@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASE_URL = 'http://localhost:5000/api';
+const BASE_URL = 'https://eco-chain.onrender.com/api';
 
 // Create Axios Instance
 export const apiClient = axios.create({

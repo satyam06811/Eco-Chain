@@ -67,6 +67,13 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 // 5. NoSQL Injection Sanitizer Middleware
 app.use(sanitizeNoSQL);
 
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "Eco-Chain API is running 🚀"
+  });
+});
+
 // Health Check Endpoint
 app.get('/api/health', (req, res) => {
   res.status(200).json({

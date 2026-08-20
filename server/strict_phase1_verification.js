@@ -4,7 +4,7 @@ import fs from 'fs';
 
 dotenv.config();
 
-const BASE_URL = 'http://localhost:5000/api';
+const BASE_URL = 'https://eco-chain.onrender.com/api';
 
 async function runComprehensiveVerification() {
   console.log('====================================================');
@@ -516,7 +516,7 @@ async function runComprehensiveVerification() {
   console.log('\n>>> [8] Verifying Startup & Backward Compatibility...');
   try {
     // Check if server health responds OK
-    const healthRes = await fetch('http://localhost:5000/api/health');
+    const healthRes = await fetch('https://eco-chain.onrender.com/api/health');
     const healthData = await healthRes.json();
     if (healthRes.status === 200 && healthData.status === 'OK') {
       results.startupCompatibility.details.push('Backend Health check /api/health: PASS (200 OK)');
